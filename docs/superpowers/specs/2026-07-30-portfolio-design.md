@@ -23,7 +23,14 @@ O portfólio deve dar a entender que Gabriel é o ideal, sem ser explícito:
 
 ## Direção visual
 
-**Editorial claro (Swiss / revista).** Escolhido pelo Gabriel entre 3 opções.
+**Capa dark barroca + páginas editoriais claras (Swiss / revista).**
+
+**Hero (revisão 30/07, por referência visual do Gabriel):** seção full-viewport escura
+com pintura barroca de fundo (Rubens, "A Queda dos Danados", domínio público,
+`assets/hero.jpg`, overlay escuro), título condensado gigante em Anton
+("DESENVOLVEDOR / & AUTOMAÇÕES"), acento script itálico vermelho em Playfair Display
+("fullstack & ia"), texto e CTA fantasma à direita, header sobreposto transparente.
+O restante da página permanece no estilo editorial claro original.
 
 - Fundo creme/branco, texto preto, acento único vermelho suíço (links, toggle, números)
 - Tipografia gigante estilo capa de revista; grid rígido com linhas divisórias finas
