@@ -11,6 +11,16 @@ Deve responder em 30 segundos: quem é, o que faz, prova de trabalho real, como 
 
 **Fullstack · IA & Automação.** Diferencial: sistemas em produção com usuários reais aos 20 anos.
 
+**Leitor-alvo secundário (estratégico):** o diretor do trabalho do Gabriel procura alguém
+para desenvolver busca automatizada de editais e oportunidades de financiamento.
+O portfólio deve dar a entender que Gabriel é o ideal, sem ser explícito:
+
+- Projeto 04 reenquadrado como "robô de busca de oportunidades" (varre fontes na web,
+  extrai e estrutura dados, filtra oportunidades) — mesma tecnologia de busca de editais
+- Linha de especialidade: "Crio automações que buscam e monitoram oportunidades na web —
+  leads, editais, licitações e financiamentos — antes de todo mundo."
+- Projeto 05 (agente IA) enquadrado como executor de tarefas de pesquisa e monitoramento
+
 ## Direção visual
 
 **Editorial claro (Swiss / revista).** Escolhido pelo Gabriel entre 3 opções.
