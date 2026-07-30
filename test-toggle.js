@@ -59,5 +59,5 @@ const assert = require("assert");
   assert.strictEqual(await page.getAttribute("html", "data-theme"), null);
 
   await browser.close();
-  console.log("TOGGLE OK — PT/EN, links, visualizador, lightbox e tema funcionando");
+  console.log("OK — links, snap, visualizador, lightbox e tema funcionando");
 })();
