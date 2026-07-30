@@ -610,6 +610,11 @@ h1 {
 /* ---------- responsivo ---------- */
 
 @media (max-width: 767px) {
+  header {
+    background: rgba(13, 12, 10, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
   #hero { grid-template-columns: 1fr; align-content: end; }
   .kicker { top: 4.5rem; }
   h1 { font-size: clamp(2.1rem, 13vw, 4.5rem); }
