@@ -10,6 +10,9 @@ const EN = {
   "p1.link": "See it live →",
   "p2.tag": "Premier — iFood franchises",
   "p2.desc": "Developer of the system running iFood franchisees' operations — clients, billing and tracking, in production with real franchises.",
+  "p2.f1": "<strong>660</strong> companies running the system",
+  "p2.f2": "Direct Asaas integration",
+  "p2.f3": "Official WhatsApp API · Meta",
   "p2.link": "See it live →",
   "p3.name": "AI SUPPORT BOTS",
   "p3.tag": "Automated support",
@@ -42,54 +45,87 @@ document.getElementById("lang-toggle").addEventListener("click", () => {
   });
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.getElementById("lang-toggle").textContent = lang === "pt" ? "EN" : "PT";
-  renderShot();
+  renderAllGalleries();
 });
 
-// visualizador de telas do Octo Dash + lightbox
-const SHOTS = [
-  { src: "assets/shots/octodash-1.jpg", pt: "Início — visão geral da operação", en: "Home — operations overview" },
-  { src: "assets/shots/octodash-2.jpg", pt: "Gestão de clientes — Kanban de leads", en: "Client management — leads Kanban" },
-  { src: "assets/shots/octodash-3.jpg", pt: "Funil e conversão em tempo real", en: "Real-time funnel & conversion" },
-  { src: "assets/shots/octodash-4.jpg", pt: "Estudo de mercado — avaliação de imóveis", en: "Market study — property valuation" }
-];
-let shotIdx = 0;
+// visualizadores de telas (um por projeto) + lightbox compartilhado
+const GALLERIES = {
+  octo: {
+    name: "Octo Dash",
+    shots: [
+      { src: "assets/shots/octodash-1.jpg", pt: "Início — visão geral da operação", en: "Home — operations overview" },
+      { src: "assets/shots/octodash-2.jpg", pt: "Gestão de clientes — Kanban de leads", en: "Client management — leads Kanban" },
+      { src: "assets/shots/octodash-3.jpg", pt: "Funil e conversão em tempo real", en: "Real-time funnel & conversion" },
+      { src: "assets/shots/octodash-4.jpg", pt: "Estudo de mercado — avaliação de imóveis", en: "Market study — property valuation" }
+    ]
+  },
+  premier: {
+    name: "Inside Delivery",
+    shots: [
+      { src: "assets/shots/premier-1.jpg", pt: "CRM Comercial — Kanban de leads da rede", en: "Sales CRM — network-wide leads Kanban" },
+      { src: "assets/shots/premier-2.jpg", pt: "Módulos da franqueadora", en: "Franchisor modules" },
+      { src: "assets/shots/premier-3.jpg", pt: "Onboarding de lojas — acompanhamento por gestor", en: "Store onboarding — per-manager tracking" }
+    ]
+  }
+};
 
-const octoShot = document.getElementById("octo-shot");
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
+let activeGallery = null;
 
-function renderShot() {
-  const s = SHOTS[shotIdx];
+Object.keys(GALLERIES).forEach(key => { GALLERIES[key].idx = 0; });
+
+function renderGallery(key) {
+  const g = GALLERIES[key];
+  const fig = document.querySelector('[data-gallery="' + key + '"]');
+  const s = g.shots[g.idx];
   const caption = lang === "pt" ? s.pt : s.en;
-  octoShot.src = s.src;
-  octoShot.alt = "Octo Dash — " + caption;
-  document.getElementById("octo-caption").textContent = caption;
-  document.getElementById("octo-count").textContent = (shotIdx + 1) + "/" + SHOTS.length;
-  lbImg.src = s.src;
-  lbImg.alt = octoShot.alt;
-  document.getElementById("lb-caption").textContent = caption;
+  const img = fig.querySelector(".shot-img");
+  img.src = s.src;
+  img.alt = g.name + " — " + caption;
+  fig.querySelector(".shot-caption").textContent = caption;
+  fig.querySelector(".shot-count").textContent = (g.idx + 1) + "/" + g.shots.length;
+  if (activeGallery === key) {
+    lbImg.src = s.src;
+    lbImg.alt = img.alt;
+    document.getElementById("lb-caption").textContent = caption;
+  }
 }
 
-function moveShot(delta) {
-  shotIdx = (shotIdx + delta + SHOTS.length) % SHOTS.length;
-  renderShot();
+function renderAllGalleries() {
+  Object.keys(GALLERIES).forEach(renderGallery);
 }
 
-document.querySelectorAll(".shot-prev").forEach(b => b.addEventListener("click", () => moveShot(-1)));
-document.querySelectorAll(".shot-next").forEach(b => b.addEventListener("click", () => moveShot(1)));
+function moveShot(key, delta) {
+  const g = GALLERIES[key];
+  g.idx = (g.idx + delta + g.shots.length) % g.shots.length;
+  renderGallery(key);
+}
 
-octoShot.addEventListener("click", () => { lightbox.hidden = false; });
+document.querySelectorAll(".browser").forEach(fig => {
+  const key = fig.dataset.gallery;
+  fig.querySelector(".shot-prev").addEventListener("click", () => moveShot(key, -1));
+  fig.querySelector(".shot-next").addEventListener("click", () => moveShot(key, 1));
+  fig.querySelector(".shot-img").addEventListener("click", () => {
+    activeGallery = key;
+    renderGallery(key);
+    lightbox.hidden = false;
+  });
+});
+
+lightbox.querySelector(".shot-prev").addEventListener("click", () => moveShot(activeGallery, -1));
+lightbox.querySelector(".shot-next").addEventListener("click", () => moveShot(activeGallery, 1));
 document.querySelector(".lb-close").addEventListener("click", () => { lightbox.hidden = true; });
 lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.hidden = true; });
 
 document.addEventListener("keydown", e => {
   if (lightbox.hidden) return;
   if (e.key === "Escape") lightbox.hidden = true;
-  if (e.key === "ArrowLeft") { e.preventDefault(); moveShot(-1); }
-  if (e.key === "ArrowRight") { e.preventDefault(); moveShot(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); moveShot(activeGallery, -1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); moveShot(activeGallery, 1); }
 });
 
-renderShot();
+renderAllGalleries();
 
 // bolinha ativa acompanha o slide visível
 const slides = [...document.querySelectorAll(".slide")];

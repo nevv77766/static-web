@@ -311,6 +311,35 @@ h1 {
 
 .proj-detail p { max-width: 30em; opacity: 0.9; }
 
+.facts {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-bottom: 1rem;
+  max-width: 34em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.facts li::before {
+  content: "";
+  display: inline-block;
+  width: 0.45em;
+  height: 0.45em;
+  margin-right: 0.45em;
+  background: var(--slide-accent, var(--accent));
+}
+
+.facts strong {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--slide-accent-text, var(--accent-text));
+}
+
 .stack {
   margin-top: 1.2rem;
   font-weight: 700;
@@ -538,6 +567,9 @@ h1 {
   }
   .proj.alt .proj-title { order: 1; }
   .proj.alt .proj-detail { order: 2; }
+  .browser { margin-bottom: 1rem; }
+  .facts { gap: 0.15rem 1rem; margin-bottom: 0.6rem; font-size: 0.7rem; }
+  .facts strong { font-size: 0.95rem; }
   .ghost-num, .proj.alt .ghost-num {
     right: 0.5rem;
     left: auto;

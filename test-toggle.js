@@ -36,17 +36,22 @@ const assert = require("assert");
     "start"
   );
 
-  // visualizador de telas do Octo Dash
-  assert.strictEqual(await page.locator("#octo-count").innerText(), "1/4");
-  await page.click(".browser .shot-next");
-  assert.strictEqual(await page.locator("#octo-count").innerText(), "2/4");
-  assert.ok((await page.getAttribute("#octo-shot", "src")).includes("octodash-2"));
-  await page.click("#octo-shot");
+  // visualizadores de telas (Octo Dash e Premier)
+  const octo = '[data-gallery="octo"]', prem = '[data-gallery="premier"]';
+  assert.strictEqual(await page.locator(octo + " .shot-count").innerText(), "1/4");
+  await page.click(octo + " .shot-next");
+  assert.strictEqual(await page.locator(octo + " .shot-count").innerText(), "2/4");
+  assert.ok((await page.getAttribute(octo + " .shot-img", "src")).includes("octodash-2"));
+  assert.strictEqual(await page.locator(prem + " .shot-count").innerText(), "1/3");
+  await page.click(prem + " .shot-next");
+  assert.ok((await page.getAttribute(prem + " .shot-img", "src")).includes("premier-2"));
+  await page.click(prem + " .shot-img");
   assert.strictEqual(await page.locator("#lightbox").isVisible(), true);
   await page.keyboard.press("ArrowRight");
-  assert.strictEqual(await page.locator("#octo-count").innerText(), "3/4");
+  assert.ok((await page.getAttribute("#lb-img", "src")).includes("premier-3"));
   await page.keyboard.press("Escape");
   assert.strictEqual(await page.locator("#lightbox").isVisible(), false);
+  assert.strictEqual(await page.locator(octo + " .shot-count").innerText(), "2/4");
 
   await browser.close();
   console.log("TOGGLE OK — PT/EN, links, visualizador e lightbox funcionando");
