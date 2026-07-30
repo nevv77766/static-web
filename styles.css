@@ -259,6 +259,8 @@ h1 {
 .proj.alt .proj-title { order: 2; }
 .proj.alt .proj-detail { order: 1; }
 
+.proj-title { align-self: start; }
+
 .proj-title .script { margin-bottom: -0.35em; margin-left: 0.1em; }
 
 .proj-title h2 {
@@ -365,7 +367,7 @@ h1 {
   .kicker { top: 4.5rem; }
   .proj-inner, .proj.alt .proj-inner {
     grid-template-columns: 1fr;
-    align-content: end;
+    align-content: space-between;
   }
   .proj.alt .proj-title { order: 1; }
   .proj.alt .proj-detail { order: 2; }
