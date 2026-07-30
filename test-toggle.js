@@ -7,17 +7,16 @@ const assert = require("assert");
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto("file:///C:/Users/gabri/Desktop/portfolio/index.html");
 
-  assert.match(await page.locator("h1").innerText(), /DESENVOLVO SISTEMAS/);
+  assert.match(await page.locator("h1").innerText(), /DESENVOLVEDOR/);
   assert.strictEqual(await page.getAttribute("html", "lang"), "pt-BR");
 
   await page.click("#lang-toggle");
-  assert.match(await page.locator("h1").innerText(), /I BUILD SYSTEMS THAT ACTUALLY RUN/);
+  assert.match(await page.locator("h1").innerText(), /DEVELOPER/);
   assert.strictEqual(await page.getAttribute("html", "lang"), "en");
   assert.strictEqual(await page.locator("#lang-toggle").innerText(), "PT");
-  await page.screenshot({ path: "shot-1440-en.png", fullPage: true });
 
   await page.click("#lang-toggle");
-  assert.match(await page.locator("h1").innerText(), /DESENVOLVO SISTEMAS/);
+  assert.match(await page.locator("h1").innerText(), /DESENVOLVEDOR/);
   assert.strictEqual(await page.getAttribute("html", "lang"), "pt-BR");
 
   // links externos corretos

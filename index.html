@@ -7,7 +7,8 @@
   <meta name="description" content="Desenvolvedor fullstack de 20 anos com sistemas em produção: CRM imobiliário, ERP para franquias iFood, bots de IA com AWS Bedrock e automações de busca de oportunidades.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -23,10 +24,15 @@
 <main>
   <section id="hero" aria-labelledby="hero-heading">
     <p class="kicker" data-i18n="hero.kicker">Portfólio — Rio de Janeiro, Brasil</p>
-    <h1 id="hero-heading" data-i18n="hero.h1">DESENVOLVO SISTEMAS QUE RODAM DE VERDADE.</h1>
-    <p class="sub" data-i18n="hero.sub">Fullstack · IA &amp; Automação — 20 anos, sistemas em produção usados por empresas reais todos os dias.</p>
-    <p class="spec" data-i18n="hero.spec">Crio automações que buscam e monitoram oportunidades na web — leads, editais, licitações e financiamentos — antes de todo mundo.</p>
-    <a class="cta" href="https://wa.me/5521996617668" target="_blank" rel="noopener" data-i18n="hero.cta">Fale comigo no WhatsApp&nbsp;→</a>
+    <div class="hero-title">
+      <span class="script" data-i18n="hero.script">fullstack &amp; ia</span>
+      <h1 id="hero-heading" data-i18n="hero.h1">DESENVOLVEDOR<br>&amp; AUTOMAÇÕES</h1>
+    </div>
+    <div class="hero-side">
+      <p class="sub" data-i18n="hero.sub">Fullstack · IA &amp; Automação — 20 anos, sistemas em produção usados por empresas reais todos os dias.</p>
+      <p class="spec" data-i18n="hero.spec">Crio automações que buscam e monitoram oportunidades na web — leads, editais, licitações e financiamentos — antes de todo mundo.</p>
+      <a class="cta" href="https://wa.me/5521996617668" target="_blank" rel="noopener" data-i18n="hero.cta">Fale comigo no WhatsApp&nbsp;→</a>
+    </div>
   </section>
 
   <section id="projetos" aria-labelledby="proj-heading">

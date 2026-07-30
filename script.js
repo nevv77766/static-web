@@ -1,6 +1,7 @@
 const EN = {
   "hero.kicker": "Portfolio — Rio de Janeiro, Brazil",
-  "hero.h1": "I BUILD SYSTEMS THAT ACTUALLY RUN.",
+  "hero.script": "fullstack &amp; ai",
+  "hero.h1": "DEVELOPER<br>&amp; AUTOMATION",
   "hero.sub": "Fullstack · AI &amp; Automation — 20 years old, production systems used by real companies every day.",
   "hero.spec": "I build automations that find and monitor opportunities on the web — leads, public tenders, grants and funding calls — before everyone else.",
   "hero.cta": "Talk to me on WhatsApp&nbsp;→",

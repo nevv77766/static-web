@@ -26,14 +26,23 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
-/* ---------- header ---------- */
+/* ---------- header (sobreposto ao hero) ---------- */
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
 
 header nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 1rem var(--pad);
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid rgba(245, 242, 235, 0.3);
+  color: var(--bg);
 }
 
 .brand {
@@ -47,8 +56,8 @@ header nav {
   font-family: var(--display);
   font-size: 0.9rem;
   background: none;
-  border: 2px solid var(--ink);
-  color: var(--accent);
+  border: 2px solid var(--bg);
+  color: var(--bg);
   padding: 0.35rem 0.9rem;
   cursor: pointer;
   text-transform: uppercase;
@@ -56,63 +65,94 @@ header nav {
 }
 
 #lang-toggle:hover {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--bg);
+  color: var(--ink);
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero (capa dark barroca) ---------- */
 
 #hero {
-  padding: clamp(3rem, 8vw, 7rem) var(--pad) clamp(3rem, 7vw, 6rem);
+  position: relative;
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(12, 11, 10, 0.5), rgba(12, 11, 10, 0.78)),
+    url("assets/hero.jpg") center 22% / cover no-repeat;
+  color: var(--bg);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: 7rem var(--pad) clamp(3rem, 6vw, 5rem);
 }
 
 .kicker {
-  color: var(--accent);
+  position: absolute;
+  top: 5.5rem;
+  left: var(--pad);
+  color: var(--bg);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 0.8rem;
-  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+
+.script {
+  display: block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 3.2vw, 2.8rem);
+  margin-bottom: -0.45em;
+  margin-left: 0.15em;
+  position: relative;
+  z-index: 2;
+  color: var(--accent);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
 }
 
 h1 {
-  font-family: var(--display);
-  font-size: clamp(2.2rem, 9vw, 7.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.01em;
+  font-family: "Anton", "Arial Black", sans-serif;
+  font-size: clamp(3.2rem, 12vw, 10.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
-  max-width: 14ch;
+}
+
+.hero-side {
+  padding-bottom: 0.5rem;
 }
 
 .sub {
-  margin-top: 2rem;
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  max-width: 38em;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  max-width: 30em;
+  opacity: 0.9;
 }
 
 .spec {
-  margin-top: 1.5rem;
+  margin-top: 1.2rem;
   padding-left: 1rem;
   border-left: 6px solid var(--accent);
   font-weight: 700;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  max-width: 34em;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  max-width: 30em;
 }
 
 .cta {
   display: inline-block;
-  margin-top: 2.5rem;
-  background: var(--ink);
+  margin-top: 2rem;
+  background: none;
+  border: 2px solid var(--bg);
   color: var(--bg);
   font-family: var(--display);
   text-transform: uppercase;
   text-decoration: none;
-  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
-  padding: 1rem 1.6rem;
-  transition: background 150ms;
+  font-size: clamp(0.85rem, 1.6vw, 1rem);
+  padding: 0.9rem 1.5rem;
+  transition: background 150ms, border-color 150ms;
 }
 
-.cta:hover { background: var(--accent); }
+.cta:hover { background: var(--accent); border-color: var(--accent); }
 
 /* ---------- seções ---------- */
 
@@ -240,6 +280,8 @@ footer h2 {
 @media (max-width: 767px) {
   .proj { grid-template-columns: 1fr; gap: 1rem; }
   .num { font-size: 1.1rem; }
+  #hero { grid-template-columns: 1fr; align-content: end; }
+  .kicker { top: 4.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
