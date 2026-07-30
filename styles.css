@@ -224,6 +224,45 @@ h1 {
 
 /* ---------- slides de projeto ---------- */
 
+/* cor da marca por slide; sem logo, herda o vermelho da casa */
+.proj {
+  --slide-accent: var(--accent);
+  --slide-accent-text: var(--accent-text);
+}
+
+#p1 { --slide-accent: #0B78F1; --slide-accent-text: #6EAFFF; } /* Octo Dash: azul */
+#p2 { --slide-accent: #C99B4E; --slide-accent-text: #E2BC72; } /* Premier: dourado */
+#p4 { --slide-accent: #B8B8B8; --slide-accent-text: #DCDCDC; } /* Pandorium: P&B */
+
+/* brilho ambiente na cor da marca */
+.proj::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 75% at 22% 32%,
+    color-mix(in srgb, var(--slide-accent) 13%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+.proj.alt::before {
+  background: radial-gradient(55% 75% at 78% 32%,
+    color-mix(in srgb, var(--slide-accent) 13%, transparent), transparent 70%);
+}
+
+.proj .script { color: var(--slide-accent-text); }
+.proj .stack { color: var(--slide-accent-text); }
+.proj .proj-detail a:hover { color: var(--slide-accent-text); }
+.proj .proj-detail a { text-decoration-color: var(--slide-accent); }
+
+.proj-logo {
+  display: block;
+  height: 4.2rem;
+  width: auto;
+  margin-bottom: 1.2rem;
+}
+
+.proj-logo-wide { height: 2.6rem; }
+
 .ghost-num {
   position: absolute;
   top: 50%;
@@ -233,7 +272,7 @@ h1 {
   font-size: clamp(11rem, 34vw, 30rem);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 2px rgba(224, 40, 27, 0.35);
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--slide-accent, var(--accent)) 40%, transparent);
   z-index: 0;
   user-select: none;
 }
@@ -391,6 +430,8 @@ h1 {
   .cta { margin-top: 1rem; padding: 0.6rem 1.1rem; font-size: 0.85rem; }
   .scroll-hint { bottom: 0.5rem; font-size: 1.1rem; }
   .proj-inner, .proj.alt .proj-inner { padding-top: 4.5rem; padding-bottom: 1.5rem; }
+  .proj-logo { height: 2.4rem; margin-bottom: 0.6rem; }
+  .proj-logo-wide { height: 1.6rem; }
   .proj-title h2 { font-size: clamp(1.8rem, 11vh, 5.5rem); }
   .proj-detail p { font-size: 0.85rem; }
   .ghost-num { font-size: clamp(7rem, 60vh, 18rem); }
