@@ -54,6 +54,19 @@ const assert = require("assert");
   assert.strictEqual(await page.locator("#lightbox").isVisible(), false);
   assert.strictEqual(await page.locator(octo + " .shot-count").innerText(), "2/4");
 
+  // tema claro/escuro
+  assert.strictEqual(await page.getAttribute("html", "data-theme"), null);
+  await page.click("#theme-toggle");
+  assert.strictEqual(await page.getAttribute("html", "data-theme"), "light");
+  assert.strictEqual(
+    await page.evaluate(() => getComputedStyle(document.body).backgroundColor),
+    "rgb(245, 242, 235)"
+  );
+  await page.reload();
+  assert.strictEqual(await page.getAttribute("html", "data-theme"), "light"); // persistiu
+  await page.click("#theme-toggle");
+  assert.strictEqual(await page.getAttribute("html", "data-theme"), null);
+
   await browser.close();
-  console.log("TOGGLE OK — PT/EN, links, visualizador e lightbox funcionando");
+  console.log("TOGGLE OK — PT/EN, links, visualizador, lightbox e tema funcionando");
 })();

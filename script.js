@@ -44,6 +44,22 @@ const EN = {
 const PT = {};
 let lang = "pt";
 
+// tema claro/escuro (escuro é o padrão; escolha fica salva)
+if (localStorage.getItem("theme") === "light") {
+  document.documentElement.dataset.theme = "light";
+}
+
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const isLight = document.documentElement.dataset.theme === "light";
+  if (isLight) {
+    delete document.documentElement.dataset.theme;
+    localStorage.setItem("theme", "dark");
+  } else {
+    document.documentElement.dataset.theme = "light";
+    localStorage.setItem("theme", "light");
+  }
+});
+
 document.querySelectorAll("[data-i18n]").forEach(el => {
   PT[el.dataset.i18n] = el.innerHTML;
 });
