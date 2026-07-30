@@ -627,8 +627,15 @@ h1 {
     align-content: start;
     gap: 0.9rem;
   }
+  html { scroll-snap-type: y proximity; }
   .proj-logo { height: 2.6rem; }
-  .browser { width: min(100%, 30vh); justify-self: start; }
+  .browser { width: 100%; }
+  .shot-nav { width: 1.6rem; height: 2rem; font-size: 1rem; }
+  .browser figcaption {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.55rem;
+  }
   .proj-desc p { font-size: 0.9rem; }
   .specs {
     display: grid;
@@ -639,9 +646,13 @@ h1 {
   .specs dd { font-size: 0.8rem; }
   .specs dd strong { font-size: 1.3rem; }
   .ghost-num, .proj.alt .ghost-num {
-    right: 0.5rem;
+    right: 0.4rem;
     left: auto;
-    top: 18%;
+    top: 3.9rem;
+    transform: none;
+    font-size: clamp(5.5rem, 24vw, 8rem);
+    -webkit-text-stroke-width: 1px;
+    opacity: 0.6;
   }
   .dots { display: none; }
 }
