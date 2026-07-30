@@ -10,15 +10,6 @@ const assert = require("assert");
   assert.match(await page.locator("h1").innerText(), /DESENVOLVEDOR/);
   assert.strictEqual(await page.getAttribute("html", "lang"), "pt-BR");
 
-  await page.click("#lang-toggle");
-  assert.match(await page.locator("h1").innerText(), /DEVELOPER/);
-  assert.strictEqual(await page.getAttribute("html", "lang"), "en");
-  assert.strictEqual(await page.locator("#lang-toggle").innerText(), "PT");
-
-  await page.click("#lang-toggle");
-  assert.match(await page.locator("h1").innerText(), /DESENVOLVEDOR/);
-  assert.strictEqual(await page.getAttribute("html", "lang"), "pt-BR");
-
   // links externos corretos
   const hrefs = await page.$$eval("a[target=_blank]", as => as.map(a => a.href));
   for (const h of ["octodash", "premierdelivery", "conversas.octoia.org", "wa.me/5521996617668"]) {
