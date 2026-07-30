@@ -42,7 +42,54 @@ document.getElementById("lang-toggle").addEventListener("click", () => {
   });
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.getElementById("lang-toggle").textContent = lang === "pt" ? "EN" : "PT";
+  renderShot();
 });
+
+// visualizador de telas do Octo Dash + lightbox
+const SHOTS = [
+  { src: "assets/shots/octodash-1.jpg", pt: "Início — visão geral da operação", en: "Home — operations overview" },
+  { src: "assets/shots/octodash-2.jpg", pt: "Gestão de clientes — Kanban de leads", en: "Client management — leads Kanban" },
+  { src: "assets/shots/octodash-3.jpg", pt: "Funil e conversão em tempo real", en: "Real-time funnel & conversion" },
+  { src: "assets/shots/octodash-4.jpg", pt: "Estudo de mercado — avaliação de imóveis", en: "Market study — property valuation" }
+];
+let shotIdx = 0;
+
+const octoShot = document.getElementById("octo-shot");
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+
+function renderShot() {
+  const s = SHOTS[shotIdx];
+  const caption = lang === "pt" ? s.pt : s.en;
+  octoShot.src = s.src;
+  octoShot.alt = "Octo Dash — " + caption;
+  document.getElementById("octo-caption").textContent = caption;
+  document.getElementById("octo-count").textContent = (shotIdx + 1) + "/" + SHOTS.length;
+  lbImg.src = s.src;
+  lbImg.alt = octoShot.alt;
+  document.getElementById("lb-caption").textContent = caption;
+}
+
+function moveShot(delta) {
+  shotIdx = (shotIdx + delta + SHOTS.length) % SHOTS.length;
+  renderShot();
+}
+
+document.querySelectorAll(".shot-prev").forEach(b => b.addEventListener("click", () => moveShot(-1)));
+document.querySelectorAll(".shot-next").forEach(b => b.addEventListener("click", () => moveShot(1)));
+
+octoShot.addEventListener("click", () => { lightbox.hidden = false; });
+document.querySelector(".lb-close").addEventListener("click", () => { lightbox.hidden = true; });
+lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.hidden = true; });
+
+document.addEventListener("keydown", e => {
+  if (lightbox.hidden) return;
+  if (e.key === "Escape") lightbox.hidden = true;
+  if (e.key === "ArrowLeft") { e.preventDefault(); moveShot(-1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); moveShot(1); }
+});
+
+renderShot();
 
 // bolinha ativa acompanha o slide visível
 const slides = [...document.querySelectorAll(".slide")];

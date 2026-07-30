@@ -58,6 +58,13 @@
         <h2 id="p1-heading">OCTO DASH</h2>
       </div>
       <div class="proj-detail">
+        <figure class="browser">
+          <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><em>octodash</em></div>
+          <button class="shot-nav shot-prev" aria-label="Tela anterior">‹</button>
+          <img id="octo-shot" src="assets/shots/octodash-1.jpg" alt="Octo Dash — Início, visão geral da operação" width="1400" height="670">
+          <button class="shot-nav shot-next" aria-label="Próxima tela">›</button>
+          <figcaption><span id="octo-caption">Início — visão geral da operação</span><span id="octo-count">1/4</span></figcaption>
+        </figure>
         <p data-i18n="p1.desc">Desenvolvimento fullstack do CRM completo — gestão de clientes, imóveis e funis de venda. Em produção em 2 imobiliárias.</p>
         <p class="stack">Postgres · Supabase · AWS Cognito</p>
         <a href="https://octodash-octo-dash.fltgo5.easypanel.host/" target="_blank" rel="noopener" data-i18n="p1.link">Ver ao vivo →</a>
@@ -145,6 +152,14 @@
     </div>
   </section>
 </main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Fechar">×</button>
+  <button class="shot-nav shot-prev" aria-label="Tela anterior">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="shot-nav shot-next" aria-label="Próxima tela">›</button>
+  <p id="lb-caption"></p>
+</div>
 
 </body>
 </html>

@@ -36,6 +36,18 @@ const assert = require("assert");
     "start"
   );
 
+  // visualizador de telas do Octo Dash
+  assert.strictEqual(await page.locator("#octo-count").innerText(), "1/4");
+  await page.click(".browser .shot-next");
+  assert.strictEqual(await page.locator("#octo-count").innerText(), "2/4");
+  assert.ok((await page.getAttribute("#octo-shot", "src")).includes("octodash-2"));
+  await page.click("#octo-shot");
+  assert.strictEqual(await page.locator("#lightbox").isVisible(), true);
+  await page.keyboard.press("ArrowRight");
+  assert.strictEqual(await page.locator("#octo-count").innerText(), "3/4");
+  await page.keyboard.press("Escape");
+  assert.strictEqual(await page.locator("#lightbox").isVisible(), false);
+
   await browser.close();
-  console.log("TOGGLE OK — PT/EN funcionando, links presentes");
+  console.log("TOGGLE OK — PT/EN, links, visualizador e lightbox funcionando");
 })();

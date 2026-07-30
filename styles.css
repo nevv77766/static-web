@@ -335,6 +335,134 @@ h1 {
 
 .proj-detail a:hover { color: var(--accent-text); }
 
+/* ---------- visualizador de telas (mockup navegador) ---------- */
+
+.browser {
+  position: relative;
+  max-width: 34em;
+  margin-bottom: 1.4rem;
+  background: #171614;
+  border: 1px solid rgba(245, 242, 235, 0.22);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+}
+
+.browser-bar span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgba(245, 242, 235, 0.25);
+}
+
+.browser-bar em {
+  margin-left: 0.5rem;
+  font-style: normal;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.browser figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-top: 1px solid rgba(245, 242, 235, 0.14);
+  opacity: 0.75;
+}
+
+.shot-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 2rem;
+  height: 2.6rem;
+  background: rgba(13, 12, 10, 0.7);
+  border: 1px solid rgba(245, 242, 235, 0.35);
+  color: var(--paper);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms;
+}
+
+.shot-nav:hover { background: var(--slide-accent, var(--accent)); }
+
+.shot-prev { left: 0.5rem; }
+.shot-next { right: 0.5rem; }
+
+/* ---------- lightbox ---------- */
+
+[hidden] { display: none !important; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(8, 7, 6, 0.95);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  padding: 2.5rem var(--pad);
+}
+
+.lightbox img {
+  max-width: min(92vw, 74rem);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  border: 1px solid rgba(245, 242, 235, 0.25);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+
+.lightbox p {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.lb-close {
+  position: absolute;
+  top: 1rem;
+  right: clamp(1rem, 4vw, 2.5rem);
+  width: 2.6rem;
+  height: 2.6rem;
+  background: none;
+  border: 2px solid var(--paper);
+  color: var(--paper);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms, color 150ms;
+}
+
+.lb-close:hover { background: var(--paper); color: var(--dark); }
+
+.lightbox .shot-nav { position: fixed; }
+.lightbox .shot-prev { left: clamp(0.5rem, 2vw, 1.5rem); }
+.lightbox .shot-next { right: clamp(0.5rem, 2vw, 1.5rem); }
+
 /* ---------- habilidades ---------- */
 
 #habilidades {
@@ -432,6 +560,13 @@ h1 {
   .proj-inner, .proj.alt .proj-inner { padding-top: 4.5rem; padding-bottom: 1.5rem; }
   .proj-logo { height: 2.4rem; margin-bottom: 0.6rem; }
   .proj-logo-wide { height: 1.6rem; }
+  .browser { width: min(100%, 56vh); margin-bottom: 0.8rem; }
+  .browser figcaption { padding: 0.3rem 0.7rem; }
+}
+
+/* altura extrema (celular deitado): sem espaço pro mockup */
+@media (max-height: 460px) {
+  .browser { display: none; }
   .proj-title h2 { font-size: clamp(1.8rem, 11vh, 5.5rem); }
   .proj-detail p { font-size: 0.85rem; }
   .ghost-num { font-size: clamp(7rem, 60vh, 18rem); }
