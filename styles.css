@@ -386,6 +386,36 @@ h1 {
 @media (min-width: 768px) and (min-height: 461px) {
   .proj:has(.browser) .proj-inner { grid-template-columns: 1fr 1.45fr; }
   .proj.alt:has(.browser) .proj-inner { grid-template-columns: 1.45fr 1fr; }
+
+  /* slides sem viewer: ficha sobe pra logo abaixo do texto, com destaque */
+  .proj:not(:has(.browser)) .proj-inner {
+    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "title ." "desc ." "specs .";
+    align-content: start;
+  }
+  .proj.alt:not(:has(.browser)) .proj-inner {
+    grid-template-columns: 0.8fr 1.2fr;
+    grid-template-areas: ". title" ". desc" ". specs";
+  }
+  .proj:not(:has(.browser)) .specs {
+    align-self: start;
+    margin-top: 1.5rem;
+    border-top: none;
+    padding-top: 0;
+    gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  }
+  .proj:not(:has(.browser)) .specs > div {
+    border-left: 3px solid var(--slide-accent, var(--accent));
+    padding-left: 1.1rem;
+  }
+  .proj:not(:has(.browser)) .specs dt { margin-bottom: 0.45rem; }
+  .proj:not(:has(.browser)) .specs dd { font-size: 1rem; }
+  .proj:not(:has(.browser)) .specs dd strong {
+    display: block;
+    font-size: 2.6rem;
+    margin: 0 0 0.25rem;
+  }
 }
 
 .browser {
