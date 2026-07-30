@@ -382,9 +382,15 @@ h1 {
 
 /* ---------- visualizador de telas (mockup navegador) ---------- */
 
+/* slides com viewer: coluna do mockup maior pra print respirar */
+@media (min-width: 768px) and (min-height: 461px) {
+  .proj:has(.browser) .proj-inner { grid-template-columns: 1fr 1.45fr; }
+  .proj.alt:has(.browser) .proj-inner { grid-template-columns: 1.45fr 1fr; }
+}
+
 .browser {
   position: relative;
-  max-width: 34em;
+  width: 100%;
   background: #171614;
   border: 1px solid rgba(245, 242, 235, 0.22);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
