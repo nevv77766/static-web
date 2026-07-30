@@ -687,8 +687,19 @@ h1 {
   .colophon { margin-top: 1.5rem; }
 }
 
+/* notebook baixo (mas não celular deitado): ficha dos slides sem print compacta */
+@media (max-height: 700px) and (min-height: 461px) and (min-width: 768px) {
+  .proj:not(:has(.browser)) .specs { margin-top: 0.6rem; gap: 0.8rem 2rem; }
+  .proj:not(:has(.browser)) .specs dd { font-size: 0.85rem; }
+  .proj:not(:has(.browser)) .specs dd strong { font-size: 1.6rem; }
+}
+
 /* altura extrema (celular deitado): sem espaço pro mockup */
 @media (max-height: 460px) and (min-width: 768px) {
+  .proj:not(:has(.browser)) .specs { margin-top: 0; gap: 0.6rem 1.8rem; }
+  .proj:not(:has(.browser)) .specs dd { font-size: 0.8rem; }
+  .proj:not(:has(.browser)) .specs dd strong { font-size: 1.2rem; display: inline; }
+  .proj-desc a { margin-top: 0.5rem; }
   .browser { display: none; }
   .proj-inner, .proj.alt .proj-inner {
     grid-template-columns: 1fr;
