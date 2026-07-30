@@ -622,11 +622,12 @@ h1 {
   .contact-links { font-size: 0.95rem; }
   .proj-inner, .proj.alt .proj-inner {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto 1fr auto;
-    grid-template-areas: "title" "viewer" "desc" "specs";
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: "title" "desc" "viewer" "specs";
     align-content: start;
     gap: 0.9rem;
   }
+  .browser { margin-block: 0.5rem 0.7rem; }
   html { scroll-snap-type: y proximity; }
   .proj-logo { height: 2.6rem; }
   .browser { width: 100%; }

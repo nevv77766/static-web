@@ -30,7 +30,8 @@ const assert = require("assert");
     await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType),
     "y mandatory"
   );
-  assert.strictEqual(await page.locator(".slide").count(), 8);
+  assert.strictEqual(await page.locator(".slide").count(), 7);
+  assert.strictEqual(await page.locator(".dots a").count(), 7);
   assert.strictEqual(
     await page.evaluate(() => getComputedStyle(document.querySelector(".slide")).scrollSnapAlign),
     "start"
