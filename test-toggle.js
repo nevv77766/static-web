@@ -25,6 +25,17 @@ const assert = require("assert");
     assert.ok(hrefs.some(x => x.includes(h)), "link faltando: " + h);
   }
 
+  // scroll-snap fullscreen ativo
+  assert.strictEqual(
+    await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType),
+    "y mandatory"
+  );
+  assert.strictEqual(await page.locator(".slide").count(), 8);
+  assert.strictEqual(
+    await page.evaluate(() => getComputedStyle(document.querySelector(".slide")).scrollSnapAlign),
+    "start"
+  );
+
   await browser.close();
   console.log("TOGGLE OK — PT/EN funcionando, links presentes");
 })();

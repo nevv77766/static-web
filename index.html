@@ -7,12 +7,14 @@
   <meta name="description" content="Desenvolvedor fullstack de 20 anos com sistemas em produção: CRM imobiliário, ERP para franquias iFood, bots de IA com AWS Bedrock e automações de busca de oportunidades.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
+
+<div class="bg" aria-hidden="true"></div>
 
 <header>
   <nav aria-label="Principal">
@@ -21,8 +23,19 @@
   </nav>
 </header>
 
+<nav class="dots" aria-label="Seções">
+  <a href="#hero" aria-label="Capa"></a>
+  <a href="#p1" aria-label="Octo Dash"></a>
+  <a href="#p2" aria-label="Inside Delivery"></a>
+  <a href="#p3" aria-label="Bots IA"></a>
+  <a href="#p4" aria-label="Pandorium"></a>
+  <a href="#p5" aria-label="Agente IA"></a>
+  <a href="#habilidades" aria-label="Habilidades"></a>
+  <a href="#contato" aria-label="Contato"></a>
+</nav>
+
 <main>
-  <section id="hero" aria-labelledby="hero-heading">
+  <section id="hero" class="slide" aria-labelledby="hero-heading">
     <p class="kicker" data-i18n="hero.kicker">Portfólio — Rio de Janeiro, Brasil</p>
     <div class="hero-title">
       <span class="script" data-i18n="hero.script">fullstack &amp; ia</span>
@@ -33,88 +46,102 @@
       <p class="spec" data-i18n="hero.spec">Crio automações que buscam e monitoram oportunidades na web — leads, editais, licitações e financiamentos — antes de todo mundo.</p>
       <a class="cta" href="https://wa.me/5521996617668" target="_blank" rel="noopener" data-i18n="hero.cta">Fale comigo no WhatsApp&nbsp;→</a>
     </div>
+    <p class="scroll-hint" aria-hidden="true">↓</p>
   </section>
 
-  <section id="projetos" aria-labelledby="proj-heading">
-    <h2 id="proj-heading" data-i18n="proj.title">PROJETOS</h2>
-
-    <article class="proj">
-      <span class="num" aria-hidden="true">01</span>
-      <div class="wordmark">
-        <h3>OCTO DASH</h3>
-        <p class="tag" data-i18n="p1.tag">CRM Imobiliário</p>
+  <section id="p1" class="slide proj" aria-labelledby="p1-heading">
+    <span class="ghost-num" aria-hidden="true">01</span>
+    <div class="proj-inner">
+      <div class="proj-title">
+        <span class="script" data-i18n="p1.tag">CRM Imobiliário</span>
+        <h2 id="p1-heading">OCTO DASH</h2>
       </div>
-      <div class="detail">
+      <div class="proj-detail">
         <p data-i18n="p1.desc">Desenvolvimento fullstack do CRM completo — gestão de clientes, imóveis e funis de venda. Em produção em 2 imobiliárias.</p>
         <p class="stack">Postgres · Supabase · AWS Cognito</p>
         <a href="https://octodash-octo-dash.fltgo5.easypanel.host/" target="_blank" rel="noopener" data-i18n="p1.link">Ver ao vivo →</a>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="proj">
-      <span class="num" aria-hidden="true">02</span>
-      <div class="wordmark">
-        <h3>INSIDE DELIVERY</h3>
-        <p class="tag" data-i18n="p2.tag">Premier — franquias iFood</p>
+  <section id="p2" class="slide proj alt" aria-labelledby="p2-heading">
+    <span class="ghost-num" aria-hidden="true">02</span>
+    <div class="proj-inner">
+      <div class="proj-title">
+        <span class="script" data-i18n="p2.tag">Premier — franquias iFood</span>
+        <h2 id="p2-heading">INSIDE DELIVERY</h2>
       </div>
-      <div class="detail">
+      <div class="proj-detail">
         <p data-i18n="p2.desc">Programador do sistema que roda a operação de franqueados iFood — clientes, cobranças e acompanhamento, em produção com franquias reais.</p>
         <p class="stack">React · Vite · Supabase</p>
         <a href="https://inside.premierdelivery.com.br/" target="_blank" rel="noopener" data-i18n="p2.link">Ver ao vivo →</a>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="proj">
-      <span class="num" aria-hidden="true">03</span>
-      <div class="wordmark">
-        <h3 data-i18n="p3.name">BOTS DE ATENDIMENTO IA</h3>
-        <p class="tag" data-i18n="p3.tag">Atendimento automatizado</p>
+  <section id="p3" class="slide proj" aria-labelledby="p3-heading">
+    <span class="ghost-num" aria-hidden="true">03</span>
+    <div class="proj-inner">
+      <div class="proj-title">
+        <span class="script" data-i18n="p3.tag">Atendimento automatizado</span>
+        <h2 id="p3-heading" data-i18n="p3.name">BOTS DE ATENDIMENTO IA</h2>
       </div>
-      <div class="detail">
+      <div class="proj-detail">
         <p data-i18n="p3.desc">2 bots em produção — a IA entende, responde no WhatsApp e registra tudo sozinha, no horário certo.</p>
         <p class="stack">AWS Bedrock · WhatsApp</p>
         <a href="https://conversas.octoia.org/docs/fluxo-canvas.html" target="_blank" rel="noopener" data-i18n="p3.link">Ver arquitetura →</a>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="proj">
-      <span class="num" aria-hidden="true">04</span>
-      <div class="wordmark">
-        <h3>PANDORIUM</h3>
-        <p class="tag" data-i18n="p4.tag">Robô de busca de oportunidades</p>
+  <section id="p4" class="slide proj alt" aria-labelledby="p4-heading">
+    <span class="ghost-num" aria-hidden="true">04</span>
+    <div class="proj-inner">
+      <div class="proj-title">
+        <span class="script" data-i18n="p4.tag">Robô de busca de oportunidades</span>
+        <h2 id="p4-heading">PANDORIUM</h2>
       </div>
-      <div class="detail">
+      <div class="proj-detail">
         <p data-i18n="p4.desc">Automação que varre fontes na web, extrai e estrutura oportunidades comerciais automaticamente — leads qualificados entregues sem toque humano, para e-commerce.</p>
         <p class="stack">Puppeteer · Playwright · Node.js</p>
       </div>
-    </article>
+    </div>
+  </section>
 
-    <article class="proj">
-      <span class="num" aria-hidden="true">05</span>
-      <div class="wordmark">
-        <h3 data-i18n="p5.name">AGENTE DE IA EM VMs</h3>
-        <p class="tag" data-i18n="p5.tag">Solução própria</p>
+  <section id="p5" class="slide proj" aria-labelledby="p5-heading">
+    <span class="ghost-num" aria-hidden="true">05</span>
+    <div class="proj-inner">
+      <div class="proj-title">
+        <span class="script" data-i18n="p5.tag">Solução própria</span>
+        <h2 id="p5-heading" data-i18n="p5.name">AGENTE DE IA EM VMs</h2>
       </div>
-      <div class="detail">
+      <div class="proj-detail">
         <p data-i18n="p5.desc">Agente que executa tarefas de pesquisa e monitoramento dentro de máquinas virtuais — ~70% mais eficaz que uma IA convencional.</p>
         <p class="stack" data-i18n="p5.stack">Arquitetura própria · VMs</p>
       </div>
-    </article>
+    </div>
   </section>
 
-  <section id="habilidades" aria-labelledby="skills-heading">
-    <h2 id="skills-heading" data-i18n="skills.title">HABILIDADES</h2>
-    <p class="skills">React · Node.js · TypeScript · Postgres / Supabase · AWS Bedrock &amp; Cognito · n8n · Puppeteer / Playwright · Machine Learning</p>
+  <section id="habilidades" class="slide" aria-labelledby="skills-heading">
+    <div class="skills-inner">
+      <span class="script" data-i18n="skills.kicker">o que eu domino</span>
+      <h2 id="skills-heading" data-i18n="skills.title">HABILIDADES</h2>
+      <p class="skills">React · Node.js · TypeScript · Postgres / Supabase · AWS Bedrock &amp; Cognito · n8n · Puppeteer / Playwright · Machine Learning</p>
+    </div>
+  </section>
+
+  <section id="contato" class="slide" aria-labelledby="contact-heading">
+    <div class="contact-inner">
+      <span class="script" data-i18n="contact.kicker">vamos construir algo</span>
+      <h2 id="contact-heading" data-i18n="contact.title">VAMOS CONVERSAR?</h2>
+      <p class="contact-links">
+        <a href="https://wa.me/5521996617668" target="_blank" rel="noopener">WhatsApp +55 21 99661-7668</a>
+        <a href="mailto:gabrielsilvadeana@gmail.com">gabrielsilvadeana@gmail.com</a>
+      </p>
+      <p class="colophon">Gabriel Silva de Ana — Rio de Janeiro · 2026</p>
+    </div>
   </section>
 </main>
-
-<footer id="contato" aria-labelledby="contact-heading">
-  <h2 id="contact-heading" data-i18n="contact.title">VAMOS CONVERSAR?</h2>
-  <p class="contact-links">
-    <a href="https://wa.me/5521996617668" target="_blank" rel="noopener">WhatsApp +55 21 99661-7668</a>
-    <a href="mailto:gabrielsilvadeana@gmail.com">gabrielsilvadeana@gmail.com</a>
-  </p>
-</footer>
 
 </body>
 </html>

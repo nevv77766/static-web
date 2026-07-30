@@ -5,7 +5,6 @@ const EN = {
   "hero.sub": "Fullstack · AI &amp; Automation — 20 years old, production systems used by real companies every day.",
   "hero.spec": "I build automations that find and monitor opportunities on the web — leads, public tenders, grants and funding calls — before everyone else.",
   "hero.cta": "Talk to me on WhatsApp&nbsp;→",
-  "proj.title": "PROJECTS",
   "p1.tag": "Real Estate CRM",
   "p1.desc": "Fullstack development of a complete CRM — clients, properties and sales funnels. In production at 2 real estate agencies.",
   "p1.link": "See it live →",
@@ -22,7 +21,9 @@ const EN = {
   "p5.tag": "Original solution",
   "p5.desc": "Agent that runs research and monitoring tasks inside virtual machines — ~70% more effective than a conventional AI.",
   "p5.stack": "Original architecture · VMs",
+  "skills.kicker": "what I master",
   "skills.title": "SKILLS",
+  "contact.kicker": "let's build something",
   "contact.title": "LET'S TALK?"
 };
 
@@ -42,3 +43,18 @@ document.getElementById("lang-toggle").addEventListener("click", () => {
   document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
   document.getElementById("lang-toggle").textContent = lang === "pt" ? "EN" : "PT";
 });
+
+// bolinha ativa acompanha o slide visível
+const slides = [...document.querySelectorAll(".slide")];
+const dots = [...document.querySelectorAll(".dots a")];
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const i = slides.indexOf(entry.target);
+      dots.forEach((d, j) => d.classList.toggle("active", i === j));
+    }
+  });
+}, { threshold: 0.6 });
+
+slides.forEach(s => observer.observe(s));
