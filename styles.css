@@ -2,6 +2,7 @@
   --dark: #0D0C0A;
   --paper: #F5F2EB;
   --accent: #E0281B;
+  --accent-text: #FF4B3A; /* vermelho p/ TEXTO: 5.9:1 sobre o fundo (WCAG AA); #E0281B fica só decorativo */
   --pad: clamp(1rem, 4vw, 4.5rem);
   --display: "Anton", "Arial Black", sans-serif;
   --script: "Playfair Display", Georgia, serif;
@@ -133,7 +134,7 @@ header nav {
   font-style: italic;
   font-weight: 500;
   font-size: clamp(1.2rem, 2.8vw, 2.4rem);
-  color: var(--accent);
+  color: var(--accent-text);
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
   position: relative;
   z-index: 2;
@@ -275,7 +276,7 @@ h1 {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .proj-detail a {
@@ -291,7 +292,7 @@ h1 {
   transition: color 150ms;
 }
 
-.proj-detail a:hover { color: var(--accent); }
+.proj-detail a:hover { color: var(--accent-text); }
 
 /* ---------- habilidades ---------- */
 
@@ -347,7 +348,7 @@ h1 {
   transition: color 150ms;
 }
 
-.contact-links a:hover { color: var(--accent); }
+.contact-links a:hover { color: var(--accent-text); }
 
 .colophon {
   margin-top: 4rem;
@@ -374,6 +375,27 @@ h1 {
     top: 18%;
   }
   .dots { display: none; }
+}
+
+/* ---------- viewports baixos (notebook pequeno, celular deitado) ---------- */
+
+@media (max-height: 700px) {
+  #hero { padding-top: 4.5rem; padding-bottom: 1.5rem; }
+  .kicker { top: 3.8rem; }
+  h1 { font-size: clamp(2rem, 16vh, 8rem); }
+  .script { font-size: clamp(1rem, 4.5vh, 1.8rem); }
+  .sub, .spec { font-size: 0.85rem; max-width: 28em; }
+  .spec { margin-top: 0.6rem; }
+  .cta { margin-top: 1rem; padding: 0.6rem 1.1rem; font-size: 0.85rem; }
+  .scroll-hint { bottom: 0.5rem; font-size: 1.1rem; }
+  .proj-inner, .proj.alt .proj-inner { padding-top: 4.5rem; padding-bottom: 1.5rem; }
+  .proj-title h2 { font-size: clamp(1.8rem, 11vh, 5.5rem); }
+  .proj-detail p { font-size: 0.85rem; }
+  .ghost-num { font-size: clamp(7rem, 60vh, 18rem); }
+  #habilidades h2, #contato h2 { font-size: clamp(2rem, 13vh, 6rem); }
+  .skills { font-size: clamp(0.95rem, 3.4vh, 1.6rem); line-height: 1.6; }
+  .skills-inner, .contact-inner { padding-top: 4.5rem; padding-bottom: 1.5rem; }
+  .colophon { margin-top: 1.5rem; }
 }
 
 /* ---------- reduced motion ---------- */
