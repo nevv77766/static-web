@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Silva de Ana — Fullstack · IA &amp; Automação</title>
+  <meta name="description" content="Desenvolvedor fullstack de 20 anos com sistemas em produção: CRM imobiliário, ERP para franquias iFood, bots de IA com AWS Bedrock e automações de busca de oportunidades.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Principal">
+    <span class="brand">Gabriel Silva de Ana</span>
+    <button id="lang-toggle" aria-label="Switch language">EN</button>
+  </nav>
+</header>
+
+<main>
+  <section id="hero" aria-labelledby="hero-heading">
+    <p class="kicker" data-i18n="hero.kicker">Portfólio — Rio de Janeiro, Brasil</p>
+    <h1 id="hero-heading" data-i18n="hero.h1">DESENVOLVO SISTEMAS QUE RODAM DE VERDADE.</h1>
+    <p class="sub" data-i18n="hero.sub">Fullstack · IA &amp; Automação — 20 anos, sistemas em produção usados por empresas reais todos os dias.</p>
+    <p class="spec" data-i18n="hero.spec">Crio automações que buscam e monitoram oportunidades na web — leads, editais, licitações e financiamentos — antes de todo mundo.</p>
+    <a class="cta" href="https://wa.me/5521996617668" target="_blank" rel="noopener" data-i18n="hero.cta">Fale comigo no WhatsApp →</a>
+  </section>
+
+  <section id="projetos" aria-labelledby="proj-heading">
+    <h2 id="proj-heading" data-i18n="proj.title">PROJETOS</h2>
+
+    <article class="proj">
+      <span class="num" aria-hidden="true">01</span>
+      <div class="wordmark">
+        <h3>OCTO DASH</h3>
+        <p class="tag" data-i18n="p1.tag">CRM Imobiliário</p>
+      </div>
+      <div class="detail">
+        <p data-i18n="p1.desc">Desenvolvimento fullstack do CRM completo — gestão de clientes, imóveis e funis de venda. Em produção em 2 imobiliárias.</p>
+        <p class="stack">Postgres · Supabase · AWS Cognito</p>
+        <a href="https://octodash-octo-dash.fltgo5.easypanel.host/" target="_blank" rel="noopener" data-i18n="p1.link">Ver ao vivo →</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <span class="num" aria-hidden="true">02</span>
+      <div class="wordmark">
+        <h3>INSIDE DELIVERY</h3>
+        <p class="tag" data-i18n="p2.tag">Premier — franquias iFood</p>
+      </div>
+      <div class="detail">
+        <p data-i18n="p2.desc">Programador do sistema que roda a operação de franqueados iFood — clientes, cobranças e acompanhamento, em produção com franquias reais.</p>
+        <p class="stack">React · Vite · Supabase</p>
+        <a href="https://inside.premierdelivery.com.br/" target="_blank" rel="noopener" data-i18n="p2.link">Ver ao vivo →</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <span class="num" aria-hidden="true">03</span>
+      <div class="wordmark">
+        <h3 data-i18n="p3.name">BOTS DE ATENDIMENTO IA</h3>
+        <p class="tag" data-i18n="p3.tag">Atendimento automatizado</p>
+      </div>
+      <div class="detail">
+        <p data-i18n="p3.desc">2 bots em produção — a IA entende, responde no WhatsApp e registra tudo sozinha, no horário certo.</p>
+        <p class="stack">AWS Bedrock · WhatsApp</p>
+        <a href="https://conversas.octoia.org/docs/fluxo-canvas.html" target="_blank" rel="noopener" data-i18n="p3.link">Ver arquitetura →</a>
+      </div>
+    </article>
+
+    <article class="proj">
+      <span class="num" aria-hidden="true">04</span>
+      <div class="wordmark">
+        <h3>PANDORIUM</h3>
+        <p class="tag" data-i18n="p4.tag">Robô de busca de oportunidades</p>
+      </div>
+      <div class="detail">
+        <p data-i18n="p4.desc">Automação que varre fontes na web, extrai e estrutura oportunidades comerciais automaticamente — leads qualificados entregues sem toque humano, para e-commerce.</p>
+        <p class="stack">Puppeteer · Playwright · Node.js</p>
+      </div>
+    </article>
+
+    <article class="proj">
+      <span class="num" aria-hidden="true">05</span>
+      <div class="wordmark">
+        <h3 data-i18n="p5.name">AGENTE DE IA EM VMs</h3>
+        <p class="tag" data-i18n="p5.tag">Solução própria</p>
+      </div>
+      <div class="detail">
+        <p data-i18n="p5.desc">Agente que executa tarefas de pesquisa e monitoramento dentro de máquinas virtuais — ~70% mais eficaz que uma IA convencional.</p>
+        <p class="stack" data-i18n="p5.stack">Arquitetura própria · VMs</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="habilidades" aria-labelledby="skills-heading">
+    <h2 id="skills-heading" data-i18n="skills.title">HABILIDADES</h2>
+    <p class="skills">React · Node.js · TypeScript · Postgres / Supabase · AWS Bedrock &amp; Cognito · n8n · Puppeteer / Playwright · Machine Learning</p>
+  </section>
+</main>
+
+<footer id="contato" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" data-i18n="contact.title">VAMOS CONVERSAR?</h2>
+  <p class="contact-links">
+    <a href="https://wa.me/5521996617668" target="_blank" rel="noopener">WhatsApp +55 21 99661-7668</a>
+    <a href="mailto:gabrielsilvadeana@gmail.com">gabrielsilvadeana@gmail.com</a>
+  </p>
+</footer>
+
+</body>
+</html>
