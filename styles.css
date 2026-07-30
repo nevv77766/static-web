@@ -232,7 +232,7 @@ h1 {
 
 #p1 { --slide-accent: #0B78F1; --slide-accent-text: #6EAFFF; } /* Octo Dash: azul */
 #p2 { --slide-accent: #C99B4E; --slide-accent-text: #E2BC72; } /* Premier: dourado */
-#p4 { --slide-accent: #B8B8B8; --slide-accent-text: #DCDCDC; } /* Pandorium: P&B */
+#p4 { --slide-accent: #D9C9A3; --slide-accent-text: #EADFC2; } /* Pandorium: champagne da logo */
 
 /* brilho ambiente na cor da marca */
 .proj::before {
